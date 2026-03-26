@@ -1,0 +1,16 @@
+<view class="container">
+  <view class="card">
+    <input class="input" placeholder="标题" bindinput="onTitleInput" value="{{title}}" />
+    <textarea class="textarea" placeholder="内容" bindinput="onContentInput" value="{{content}}"></textarea>
+
+    <picker range="{{categories}}" range-key="label" bindchange="onCategoryChange">
+      <view class="picker">分类：{{category}}</view>
+    </picker>
+
+    <picker mode="date" bindchange="onDateChange">
+      <view class="picker">日期：{{dueDate || '请选择日期'}}</view>
+    </picker>
+  </view>
+
+  <button type="primary" bindtap="save">保存</button>
+</view>

@@ -1,0 +1,18 @@
+<view class="container" wx:if="{{note}}">
+  <view class="card">
+    <view class="row">
+      <text class="title">{{note.title}}</text>
+      <text class="tag">{{note.category}}</text>
+    </view>
+    <text class="meta">日期：{{note.dueDate || '未设置'}}</text>
+    <text class="content">{{note.content || '（无内容）'}}</text>
+  </view>
+
+  <button bindtap="toggleDone">{{note.completed ? '标记为未完成' : '标记为完成'}}</button>
+  <button bindtap="goEdit" type="primary">编辑</button>
+  <button bindtap="deleteNote" type="warn">删除</button>
+</view>
+
+<view wx:else class="container">
+  <text>记录不存在或已删除</text>
+</view>

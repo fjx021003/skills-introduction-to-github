@@ -1,0 +1,7 @@
+.container { padding: 24rpx; }
+.row { display: flex; justify-content: space-between; align-items: center; }
+.title { font-size: 34rpx; font-weight: 600; }
+.meta { display: block; margin: 16rpx 0; color: #6b7280; }
+.content { display: block; line-height: 1.8; margin-bottom: 24rpx; }
+.tag { color: #4f46e5; }
+button { margin-top: 16rpx; }
