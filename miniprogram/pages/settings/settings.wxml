@@ -1,0 +1,25 @@
+<view class="container">
+  <view class="card">
+    <text class="title">主题</text>
+    <radio-group bindchange="onThemeChange">
+      <label class="item">
+        <radio value="light" checked="{{theme === 'light'}}" /> 浅色
+      </label>
+      <label class="item">
+        <radio value="dark" checked="{{theme === 'dark'}}" /> 深色
+      </label>
+    </radio-group>
+  </view>
+
+  <view class="card">
+    <text class="title">数据备份</text>
+    <button bindtap="exportBackup">导出并复制备份 JSON</button>
+    <textarea
+      class="backup-input"
+      placeholder="将备份 JSON 粘贴到这里，再点“导入恢复”"
+      value="{{backupText}}"
+      bindinput="onBackupInput"
+    ></textarea>
+    <button type="primary" bindtap="importBackup">导入恢复</button>
+  </view>
+</view>

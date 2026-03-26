@@ -1,0 +1,51 @@
+<view class="container {{theme === 'dark' ? 'dark' : ''}}">
+  <view class="toolbar card">
+    <input
+      class="search"
+      placeholder="搜索标题或内容"
+      value="{{keyword}}"
+      bindinput="onKeywordInput"
+    />
+
+    <view class="filter-row">
+      <picker mode="date" bindchange="onDateChange">
+        <view class="date-filter">{{filterDate || '按日期筛选'}}</view>
+      </picker>
+      <button size="mini" bindtap="clearDateFilter">清除</button>
+      <button size="mini" bindtap="goSettings">设置</button>
+    </view>
+
+    <scroll-view class="cat-scroll" scroll-x>
+      <view class="cat-wrap">
+        <view
+          wx:for="{{categories}}"
+          wx:key="value"
+          class="cat-item {{filterCategory === item.value ? 'active' : ''}}"
+          data-value="{{item.value}}"
+          bindtap="onCategoryTap"
+        >
+          {{item.label}}
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view wx:for="{{displayNotes}}" wx:key="id" class="card note-item {{item.completed ? 'done' : ''}}" data-id="{{item.id}}" bindtap="goDetail">
+    <view class="row">
+      <text class="title">{{item.title}}</text>
+      <text class="date">{{item.dueDate || ''}}</text>
+    </view>
+    <text class="content">{{item.content}}</text>
+    <view class="row actions">
+      <text class="tag">{{item.category}}</text>
+      <view>
+        <button size="mini" data-id="{{item.id}}" catchtap="toggleDone">{{item.completed ? '取消完成' : '完成'}}</button>
+        <button size="mini" type="warn" data-id="{{item.id}}" catchtap="removeNote">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{displayNotes.length === 0}}" class="empty">暂无记录，点击右下角 + 添加</view>
+
+  <view class="fab" bindtap="goAdd">+</view>
+</view>

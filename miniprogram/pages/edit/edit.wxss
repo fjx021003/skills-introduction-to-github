@@ -1,0 +1,8 @@
+.container { padding: 24rpx; }
+.input, .textarea, .picker {
+  background: #f9fafb;
+  border-radius: 10rpx;
+  padding: 18rpx;
+  margin-bottom: 16rpx;
+}
+.textarea { min-height: 220rpx; }
